@@ -61,3 +61,31 @@ class PipelineExecution(models.Model):
 
     def __str__(self):
         return f"Execution #{self.id} - {self.pipeline.name}"
+
+
+
+class ExecutionError(models.Model):
+
+    execution = models.ForeignKey(
+        PipelineExecution,
+        on_delete=models.CASCADE,
+        related_name="errors",
+    )
+
+    row_number = models.PositiveIntegerField()
+
+    raw_data = models.JSONField()   # comes data from uploaded file for 
+                                    # debugging in Json formate
+
+    error_message = models.TextField()
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    class Meta:
+        db_table = "execution_errors"
+        ordering = ["row_number"]
+
+    def __str__(self):
+        return f"Execution #{self.execution.id} - Row {self.row_number}"
