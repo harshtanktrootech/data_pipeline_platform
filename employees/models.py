@@ -8,6 +8,13 @@ from django.core.validators import (
 
 class Employee(models.Model):
 
+    class Department(models.TextChoices):
+        IT = "IT", "IT"
+        HR = "HR", "HR"
+        FINANCE = "FINANCE", "Finance"
+        SALES = "SALES", "Sales"
+        OPERATIONS = "OPERATIONS", "Operations"
+
     emp_id = models.CharField(
         max_length=20,
         primary_key=True,
@@ -41,6 +48,7 @@ class Employee(models.Model):
 
     department = models.CharField(
         max_length=50,
+        choices=Department.choices,
     )
 
     salary = models.DecimalField(
