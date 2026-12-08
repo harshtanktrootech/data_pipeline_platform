@@ -62,12 +62,7 @@ class EmployeeDailyAttendance(models.Model):
             "employee",
         ]
 
-        constraints = [
-            models.UniqueConstraint(
-                fields=["employee", "date"],
-                name="unique_employee_attendance_per_day",
-            )
-        ]
+        unique_together = ("employee", "date")  # Ensures only one record per employee per day
 
     def __str__(self):
         return f"{self.employee.emp_id} - {self.date}"

@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'pipelines',
     'executions',
     'employees',
+    'attendance',
+    
 ]
 
 MIDDLEWARE = [
