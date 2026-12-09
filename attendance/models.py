@@ -65,7 +65,7 @@ class EmployeeDailyAttendance(models.Model):
 
         unique_together = ("employee", "date")  # Ensures only one record per employee per day
 
-    def clean(self):
+    def clean(self):      # Break and IN-OUT time validation
         errors = {}
         zero = timedelta(0)
 
