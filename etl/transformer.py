@@ -33,7 +33,7 @@ def validate_dataframe(df, model_class):
             obj = model_class(**data)
 
             # Django model validation
-            obj.full_clean()
+            obj.full_clean(validate_unique=False)
 
             valid_rows.append(index)
 
