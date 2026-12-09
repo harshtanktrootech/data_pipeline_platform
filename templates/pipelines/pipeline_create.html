@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Create Pipeline{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Create Pipeline</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="id_name" class="form-label">Pipeline Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            id="id_name"
+                            class="form-control"
+                            placeholder="e.g. pipeline_attendance"
+                            value="{{ form.name.value|default:'' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input
+                            type="checkbox"
+                            name="is_active"
+                            id="id_is_active"
+                            class="form-check-input"
+                            {% if form.is_active.value or not form.is_bound %}checked{% endif %}
+                        >
+                        <label for="id_is_active" class="form-check-label">Is Active</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Create Pipeline</button>
+                        <a href="{% url 'pipelines:list' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

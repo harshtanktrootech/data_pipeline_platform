@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Pipeline Executions{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Pipeline Executions</h2>
+    <a href="{% url 'pipelines:list' %}" class="btn btn-outline-secondary">Back to Pipelines</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Pipeline</th>
+                    <th>File</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Success</th>
+                    <th>Failed</th>
+                    <th>Started</th>
+                    <th class="text-end">Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exec in executions %}
+                <tr>
+                    <td>#{{ exec.id }}</td>
+                    <td class="fw-medium">{{ exec.pipeline.name }}</td>
+                    <td>{{ exec.file_name }}</td>
+                    <td>
+                        {% if exec.status == "SUCCESS" %}
+                            <span class="badge bg-success">{{ exec.status }}</span>
+                        {% elif exec.status == "PARTIAL_SUCCESS" %}
+                            <span class="badge bg-warning text-dark">{{ exec.status }}</span>
+                        {% elif exec.status == "FAILED" %}
+                            <span class="badge bg-danger">{{ exec.status }}</span>
+                        {% else %}
+                            <span class="badge bg-info text-dark">{{ exec.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ exec.total_records }}</td>
+                    <td class="text-success fw-semibold">{{ exec.success_records }}</td>
+                    <td class="text-danger fw-semibold">{{ exec.failed_records }}</td>
+                    <td>{{ exec.started_at|date:"Y-m-d H:i:s" }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'executions:detail' exec.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-center py-4 text-muted">No executions yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

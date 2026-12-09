@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Pipelines</h2>
+    <a href="{% url 'pipelines:create' %}" class="btn btn-primary">+ Create Pipeline</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Pipeline Name</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pipeline in pipelines %}
+                <tr>
+                    <td>{{ pipeline.id }}</td>
+                    <td class="fw-medium">{{ pipeline.name }}</td>
+                    <td>
+                        {% if pipeline.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ pipeline.created_at|date:"Y-m-d H:i" }}</td>
+                    <td class="text-end">
+                        {% if pipeline.is_active %}
+                            <a href="{% url 'pipelines:run' pipeline.id %}" class="btn btn-sm btn-success">Run</a>
+                        {% else %}
+                            <button class="btn btn-sm btn-secondary" disabled>Inactive</button>
+                        {% endif %}
+                        <a href="{% url 'executions:list' %}?pipeline={{ pipeline.id }}" class="btn btn-sm btn-outline-primary">Executions</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">
+                        No pipelines created yet. Click <strong>+ Create Pipeline</strong> to add one.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

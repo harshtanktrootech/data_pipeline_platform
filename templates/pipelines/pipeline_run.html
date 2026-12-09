@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Run {{ pipeline.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Run Pipeline: <span class="text-primary">{{ pipeline.name }}</span></h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Upload a CSV file to extract, transform, validate, and load records into the database.
+                </p>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label for="id_file" class="form-label">Select CSV File</label>
+                        <input
+                            type="file"
+                            name="file"
+                            id="id_file"
+                            class="form-control"
+                            accept=".csv"
+                            required
+                        >
+                        <div class="form-text">Only <code>.csv</code> files are supported.</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Upload &amp; Run</button>
+                        <a href="{% url 'pipelines:list' %}" class="btn btn-outline-secondary">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
